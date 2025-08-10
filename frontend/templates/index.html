@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contador Distribuido</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <h1>Contador: <span id="counter">0</span></h1>
+    <button onclick="increment()">Incrementar</button>
+
+    <script>
+        function updateCounter() {
+            axios.get('/counter')
+                .then(response => {
+                    document.getElementById('counter').textContent = response.data.counter;
+                });
+        }
+
+        function increment() {
+            axios.post('/increment')
+                .then(() => updateCounter());
+        }
+
+        // Actualizar cada 2 segundos
+        setInterval(updateCounter, 2000);
+        updateCounter();
+    </script>
+</body>
+</html>
